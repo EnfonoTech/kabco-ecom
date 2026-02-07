@@ -5,9 +5,11 @@ from datetime import datetime
 def sync_farmer():
     url = "https://dev.enfono.com/api_kabco_ecom/api/v1/admin/farmers/"
     api_key = frappe.db.get_single_value("ECOM Settings", "api_key")
+    if not api_key:
+        frappe.throw("ECOM Settings: API Key is not set.")
     headers = {
         "Accept": "application/json",
-        "Authorization":"Api-Key {api_key}"
+        "Authorization": f"Api-Key {api_key}",
     }
 
     try:
@@ -37,7 +39,7 @@ def sync_farmer():
                 doc = frappe.get_doc({
                     "doctype": "Farmer",
                     "date_joined": parse_iso_datetime(user.get("date_joined")),
-                    "external_id": farmer_id,
+                    "id": farmer.get("id"),
                     "mobile": mobile,
                     "area": area,
                     "market_places": market_places,

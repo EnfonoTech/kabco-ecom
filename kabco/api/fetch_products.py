@@ -4,9 +4,11 @@ import requests
 def sync_product():
     url = "https://dev.enfono.com/api_kabco_ecom/api/v1/admin/products/"
     api_key = frappe.db.get_single_value("ECOM Settings", "api_key")
+    if not api_key:
+        frappe.throw("ECOM Settings: API Key is not set.")
     headers = {
         "Accept": "application/json",
-        "Authorization":"Api-Key {api_key}"
+        "Authorization": f"Api-Key {api_key}",
     }
 
     try:

@@ -1,11 +1,12 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "FAR-.#####",
+ "autoname": "field:id",
  "creation": "2025-07-26 23:01:43.892600",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "id",
   "name1",
   "mobile",
   "date_joined",
@@ -89,17 +90,23 @@
    "fieldname": "day_markets",
    "fieldtype": "Data",
    "label": "Day Markets"
+  },
+  {
+   "fieldname": "id",
+   "fieldtype": "Data",
+   "label": "ID",
+   "unique": 1
   }
  ],
  "grid_page_length": 50,
  "in_create": 1,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-02-07 14:07:35.455344",
+ "modified": "2026-02-07 19:19:34.444566",
  "modified_by": "Administrator",
  "module": "Kabco",
  "name": "Farmer",
- "naming_rule": "Expression (old style)",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
