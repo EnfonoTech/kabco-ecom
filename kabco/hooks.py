@@ -5,6 +5,15 @@ app_description = "Dashboard"
 app_email = "ramees@enfono.in"
 app_license = "mit"
 
+scheduler_events = {
+    "cron": {
+        "*/1 * * * *": [
+            "kabco.api.fetch_farmers.sync_farmer",
+            "kabco.api.fetch_buyers.sync_buyer",
+            "kabco.api.fetch_products.sync_product"
+        ]
+    }
+}
 # Apps
 # ------------------
 
